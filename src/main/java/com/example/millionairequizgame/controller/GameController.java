@@ -3,6 +3,7 @@ package com.example.millionairequizgame.controller;
 import com.example.millionairequizgame.HelloApplication;
 import com.example.millionairequizgame.model.GameState;
 import com.example.millionairequizgame.model.Question;
+import com.example.millionairequizgame.service.LifelineService;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -11,11 +12,14 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.AudioClip;
 import javafx.util.Duration;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class GameController {
@@ -42,16 +46,28 @@ public class GameController {
 
     private Button[] answerButtons;
     private final List<Label> ladderLabels = new ArrayList<>();
+    private final LifelineService lifelineService = new LifelineService();
+    private final Map<String, AudioClip> soundCache = new HashMap<>();
+
     private GameState gameState;
+    private PauseTransition playSoundDelay;
+
+    // Per-question lifeline state
+    private boolean[] eliminatedChoices = new boolean[4];
+    private boolean doubleDipActive = false;
+    private boolean doubleDipFirstMissUsed = false;
 
     @FXML
     public void initialize() {
         gameState = HelloApplication.getGameState();
         answerButtons = new Button[]{btnA, btnB, btnC, btnD};
 
+        lifelineOutputLabel.setWrapText(true);
+
         btnSoundToggle.setSelected(gameState.isSoundEnabled());
         btnSoundToggle.setText(gameState.isSoundEnabled() ? "SFX: ON" : "SFX: OFF");
 
+        preloadSounds();
         buildPrizeLadder();
         loadCurrentQuestion();
     }
@@ -74,6 +90,10 @@ public class GameController {
         Question q = gameState.getCurrentQuestion();
         int idx = gameState.getCurrentIndex();
 
+        eliminatedChoices = new boolean[4];
+        doubleDipActive = false;
+        doubleDipFirstMissUsed = false;
+
         questionNumberLabel.setText(String.format("Question %d of %d (%s)",
                 idx + 1, gameState.getTotalQuestions(), gameState.getCurrentDifficultyLabel()));
         questionLabel.setText(q.getPrompt());
@@ -92,6 +112,15 @@ public class GameController {
         btnDoubleDip.setDisable(gameState.isDoubleDipUsed());
 
         updatePrizeLadderHighlight();
+
+        // Delay before starting play.mp3 so there is breathing room after correct.mp3
+        stopPlayDelay();
+        stopSound("play");
+        stopSound("lifeline");
+
+        playSoundDelay = new PauseTransition(Duration.seconds(1.0));
+        playSoundDelay.setOnFinished(e -> playSound("play"));
+        playSoundDelay.play();
     }
 
     private void updatePrizeLadderHighlight() {
@@ -114,12 +143,16 @@ public class GameController {
     @FXML private void handleAnswerD() { handleAnswerSelection(3); }
 
     private void handleAnswerSelection(int selectedIndex) {
-        String chosenText = answerButtons[selectedIndex].getText();
-        boolean confirmed = showConfirmation(
-                "Final Answer",
-                "Lock in \"" + chosenText + "\" as your final answer?"
-        );
+        if (eliminatedChoices[selectedIndex]) {
+            return;
+        }
 
+        String chosenText = answerButtons[selectedIndex].getText();
+        String message = (doubleDipActive && !doubleDipFirstMissUsed)
+                ? "Lock in \"" + chosenText + "\" as your FIRST Double Dip attempt?"
+                : "Lock in \"" + chosenText + "\" as your final answer?";
+
+        boolean confirmed = showConfirmation("Final Answer", message);
         if (!confirmed) {
             return;
         }
@@ -132,16 +165,46 @@ public class GameController {
         int correctIndex = q.getCorrectIndex();
         boolean isCorrect = q.isCorrect(selectedIndex);
 
+        // Double Dip: keeps lifeline.mp3 active
+        if (!isCorrect && doubleDipActive && !doubleDipFirstMissUsed) {
+            doubleDipFirstMissUsed = true;
+            eliminatedChoices[selectedIndex] = true;
+
+            answerButtons[selectedIndex].setDisable(true);
+            answerButtons[selectedIndex].setStyle("-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold;");
+
+            playSound("wrong");
+            char wrongLetter = lifelineService.getChoiceLetter(selectedIndex);
+            lifelineOutputLabel.setText("Wrong! First guess (" + wrongLetter + ") eliminated. Pick your second answer!");
+            return;
+        }
+
+        // Question is now finished -> stop play.mp3 and lifeline.mp3 immediately
+        doubleDipActive = false;
+        stopPlayDelay();
+        stopSound("play");
+        stopSound("lifeline");
+
         for (Button btn : answerButtons) {
             btn.setDisable(true);
         }
+        btnFiftyFifty.setDisable(true);
+        btnPhone.setDisable(true);
+        btnAudience.setDisable(true);
+        btnDoubleDip.setDisable(true);
 
         answerButtons[correctIndex].setStyle("-fx-background-color: #22c55e; -fx-text-fill: white; -fx-font-weight: bold;");
         if (!isCorrect) {
             answerButtons[selectedIndex].setStyle("-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold;");
+            playSound("wrong");
+        } else if (!gameState.hasNextQuestion()) {
+            playSound("win");
+        } else {
+            playSound("correct");
         }
 
-        PauseTransition pause = new PauseTransition(Duration.seconds(1.2));
+        // Let correct.mp3 / wrong.mp3 play out before loading the next question or End screen
+        PauseTransition pause = new PauseTransition(Duration.seconds(3.5));
         pause.setOnFinished(event -> {
             try {
                 if (isCorrect) {
@@ -163,34 +226,111 @@ public class GameController {
         pause.play();
     }
 
-    // --- Lifelines (Placeholders for Member 3; no confirmation popups) ---
+    // Lifelines
+
+    private void startLifelineAudio() {
+        stopPlayDelay();
+        stopSound("play");
+        stopSound("lifeline");
+        playSound("lifeline");
+    }
 
     @FXML
     private void handleFiftyFifty() {
+        if (gameState.isFiftyFiftyUsed()) return;
+
         gameState.markFiftyFiftyUsed();
         btnFiftyFifty.setDisable(true);
-        lifelineOutputLabel.setText("Kevin ikaw na bahala");
+        startLifelineAudio();
+
+        Question q = gameState.getCurrentQuestion();
+        List<Integer> eliminated = lifelineService.getFiftyFiftyEliminations(q, eliminatedChoices);
+
+        StringBuilder removedLetters = new StringBuilder();
+        for (int i = 0; i < eliminated.size(); i++) {
+            int idx = eliminated.get(i);
+            eliminatedChoices[idx] = true;
+            answerButtons[idx].setDisable(true);
+
+            removedLetters.append(lifelineService.getChoiceLetter(idx));
+            if (i < eliminated.size() - 1) {
+                removedLetters.append(" and ");
+            }
+        }
+
+        lifelineOutputLabel.setText("50:50 used! Removed options " + removedLetters + ".");
     }
 
     @FXML
     private void handlePhone() {
+        if (gameState.isPhoneUsed()) return;
+
         gameState.markPhoneUsed();
         btnPhone.setDisable(true);
-        lifelineOutputLabel.setText("Kevin ikaw na bahala");
+        startLifelineAudio();
+
+        Question q = gameState.getCurrentQuestion();
+        String hint = lifelineService.getPhoneAFriendHint(q, gameState.getCurrentIndex(), eliminatedChoices);
+        lifelineOutputLabel.setText(hint);
     }
 
     @FXML
     private void handleAudience() {
+        if (gameState.isAudienceUsed()) return;
+
         gameState.markAudienceUsed();
         btnAudience.setDisable(true);
-        lifelineOutputLabel.setText("Kevin ikaw na bahala");
+        startLifelineAudio();
+
+        Question q = gameState.getCurrentQuestion();
+        int[] percentages = lifelineService.getAudiencePercentages(q, gameState.getCurrentIndex(), eliminatedChoices);
+        lifelineOutputLabel.setText(lifelineService.formatAudiencePoll(percentages));
     }
 
     @FXML
     private void handleDoubleDip() {
+        if (gameState.isDoubleDipUsed()) return;
+
         gameState.markDoubleDipUsed();
         btnDoubleDip.setDisable(true);
-        lifelineOutputLabel.setText("Kevin ikaw na bahala");
+        doubleDipActive = true;
+        doubleDipFirstMissUsed = false;
+        startLifelineAudio();
+
+        lifelineOutputLabel.setText("Double Dip active! You get 2 attempts on this question.");
+    }
+
+    // Sound Effects
+
+    private void preloadSounds() {
+        String[] keys = {"play", "correct", "wrong", "lifeline", "win"};
+        for (String key : keys) {
+            String path = "/com/example/millionairequizgame/" + key + ".mp3";
+            soundCache.put(key, new AudioClip(getClass().getResource(path).toExternalForm()));
+        }
+    }
+
+    private void playSound(String key) {
+        if (gameState.isSoundEnabled()) {
+            soundCache.get(key).play();
+        }
+    }
+
+    private void stopSound(String key) {
+        soundCache.get(key).stop();
+    }
+
+    private void stopPlayDelay() {
+        if (playSoundDelay != null) {
+            playSoundDelay.stop();
+        }
+    }
+
+    private void stopAllSounds() {
+        stopPlayDelay();
+        for (AudioClip clip : soundCache.values()) {
+            clip.stop();
+        }
     }
 
     // --- Sound, Play Again, & Quit Controls ---
@@ -200,6 +340,10 @@ public class GameController {
         boolean enabled = btnSoundToggle.isSelected();
         gameState.setSoundEnabled(enabled);
         btnSoundToggle.setText(enabled ? "SFX: ON" : "SFX: OFF");
+
+        if (!enabled) {
+            stopAllSounds();
+        }
     }
 
     @FXML
@@ -209,6 +353,7 @@ public class GameController {
                 "Are you sure you want to restart? You will lose your current progress and start a new game."
         );
         if (confirmed) {
+            stopAllSounds();
             gameState.reset();
             HelloApplication.setRoot("game-view");
         }
@@ -221,6 +366,7 @@ public class GameController {
                 "Are you sure you want to quit? You will lose your current progress and return to the home screen."
         );
         if (confirmed) {
+            stopAllSounds();
             gameState.reset();
             HelloApplication.setRoot("start-view");
         }
