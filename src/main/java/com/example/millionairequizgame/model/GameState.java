@@ -4,6 +4,12 @@ import java.util.List;
 
 public class GameState {
 
+    public enum GameMode {
+        CLASSIC,
+        TIME_TRIAL,
+        RANKED
+    }
+
     public static final int[] PRIZE_LADDER = {
             100, 200, 300, 500, 1_000,                    // Q1 - Q5 (Safe Level 1 at index 4 -> ₱1,000)
             2_000, 4_000, 8_000, 16_000, 32_000,          // Q6 - Q10 (Safe Level 2 at index 9 -> ₱32,000)
@@ -12,8 +18,9 @@ public class GameState {
 
     private List<Question> questions;
     private int currentIndex;
+    private GameMode gameMode = GameMode.CLASSIC;
 
-    // 4 Lifelines (usage flags only; Member 3 will implement behavior)
+    // 4 Lifelines
     private boolean fiftyFiftyUsed;
     private boolean phoneUsed;
     private boolean audienceUsed;
@@ -33,6 +40,24 @@ public class GameState {
         this.phoneUsed = false;
         this.audienceUsed = false;
         this.doubleDipUsed = false;
+    }
+
+    public GameMode getGameMode() {
+        return gameMode;
+    }
+
+    public void setGameMode(GameMode gameMode) {
+        this.gameMode = gameMode;
+    }
+
+    public boolean isTimeTrialMode() {
+        return gameMode == GameMode.TIME_TRIAL;
+    }
+
+    public int getTimeLimitForCurrentQuestion() {
+        if (currentIndex < 5) return 30;   // Easy: 30s
+        if (currentIndex < 10) return 45;  // Intermediate: 45s
+        return 60;                         // Hard: 60s
     }
 
     public Question getCurrentQuestion() {

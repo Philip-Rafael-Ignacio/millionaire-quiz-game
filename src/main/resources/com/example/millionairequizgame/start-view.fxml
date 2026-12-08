@@ -14,8 +14,6 @@
 
     <Canvas fx:id="backdropCanvas"/>
 
-
-
     <VBox fx:id="heroContainer" alignment="CENTER" spacing="34.0">
         <padding>
             <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
@@ -34,7 +32,30 @@
             </StackPane>
         </HBox>
 
-        <Button fx:id="btnStart" defaultButton="true" onAction="#handleStartGame"
-                prefWidth="230.0" styleClass="cta-gold-btn" text="Start Game"/>
+        <!-- Initial Home Menu -->
+        <VBox fx:id="initialMenuBox" alignment="CENTER" spacing="14.0">
+            <Button fx:id="btnStart" defaultButton="true" onAction="#handleShowModeSelect"
+                    prefWidth="230.0" styleClass="cta-gold-btn" text="Start Game"/>
+
+            <Button fx:id="btnLeaderboards" onAction="#handleLeaderboards"
+                    prefWidth="230.0" styleClass="cta-gold-btn" text="Leaderboards"/>
+        </VBox>
+
+        <!-- Mode Selection Menu (shown when Start Game is clicked) -->
+        <VBox fx:id="modeSelectBox" alignment="CENTER" managed="false" spacing="12.0" visible="false">
+            <Label styleClass="marquee-left-white-text" text="SELECT GAME MODE"/>
+
+            <Button fx:id="btnClassic" onAction="#handleClassicMode"
+                    prefWidth="230.0" styleClass="cta-gold-btn" text="Classic"/>
+
+            <Button fx:id="btnTimeTrial" onAction="#handleTimeTrialMode"
+                    prefWidth="230.0" styleClass="cta-gold-btn" text="Time Trial"/>
+
+            <Button fx:id="btnRanked" onAction="#handleRankedMode"
+                    prefWidth="230.0" styleClass="cta-gold-btn" text="Ranked"/>
+
+            <Button fx:id="btnBack" onAction="#handleBackToMenu"
+                    prefWidth="230.0" styleClass="cta-gold-btn" text="Back"/>
+        </VBox>
     </VBox>
 </StackPane>

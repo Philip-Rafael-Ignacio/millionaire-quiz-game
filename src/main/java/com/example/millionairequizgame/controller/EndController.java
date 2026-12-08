@@ -27,6 +27,7 @@ public class EndController {
     @FXML
     public void initialize() {
         boolean won = HelloApplication.isLastGameWon();
+        boolean timedOut = HelloApplication.isLastTimedOut();
         int prize = HelloApplication.getLastFinalPrize();
 
         StudioBackdrop.attach(
@@ -35,17 +36,38 @@ public class EndController {
                 won ? StudioBackdrop.Theme.END_VICTORY_GOLD : StudioBackdrop.Theme.GAME_BLUE_SPOTLIGHT
         );
 
-        resultTitleLabel.setText(won ? "Congratulations! You Won!" : "Game Over");
+        if (won) {
+            resultTitleLabel.setText("Congratulations! You Won!");
+        } else if (timedOut) {
+            resultTitleLabel.setText("Time's Up! Game Over");
+        } else {
+            resultTitleLabel.setText("Game Over");
+        }
+
         if (resultSubtitleLabel != null) {
-            resultSubtitleLabel.setText(won
-                    ? "You conquered all 15 questions on the Millionaire prize ladder!"
-                    : (prize > 0
+            if (won) {
+                resultSubtitleLabel.setText("You conquered all 15 questions on the Millionaire prize ladder!");
+            } else if (timedOut) {
+                resultSubtitleLabel.setText(prize > 0
+                        ? "The clock hit zero, but you walked away with your guaranteed safe milestone prize."
+                        : "The clock hit zero before you locked in an answer — step back onto the stage anytime.");
+            } else {
+                resultSubtitleLabel.setText(prize > 0
                         ? "You walked away with your guaranteed safe milestone prize."
-                        : "Better luck next round — step back onto the stage anytime."));
+                        : "Better luck next round — step back onto the stage anytime.");
+            }
         }
+
         if (resultIcon != null) {
-            resultIcon.setFill(won ? Color.web("#FDE047") : Color.web("#93C5FD"));
+            if (won) {
+                resultIcon.setFill(Color.web("#FDE047"));
+            } else if (timedOut) {
+                resultIcon.setFill(Color.web("#FCA5A5"));
+            } else {
+                resultIcon.setFill(Color.web("#93C5FD"));
+            }
         }
+
         finalPrizeLabel.setText(String.format("Final Prize: ₱%,d", prize));
 
         if (resultCard != null) {
