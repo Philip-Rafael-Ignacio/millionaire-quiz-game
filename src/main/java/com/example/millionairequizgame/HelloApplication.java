@@ -17,6 +17,7 @@ public class HelloApplication extends Application {
     private static boolean lastGameWon = false;
     private static int lastFinalPrize = 0;
     private static boolean lastTimedOut = false;
+    private static int lastRankedClearSeconds = -1;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -46,13 +47,18 @@ public class HelloApplication extends Application {
     }
 
     public static void setEndResult(boolean won, int finalPrize) {
-        setEndResult(won, finalPrize, false);
+        setEndResult(won, finalPrize, false, -1);
     }
 
     public static void setEndResult(boolean won, int finalPrize, boolean timedOut) {
+        setEndResult(won, finalPrize, timedOut, -1);
+    }
+
+    public static void setEndResult(boolean won, int finalPrize, boolean timedOut, int rankedClearSeconds) {
         lastGameWon = won;
         lastFinalPrize = finalPrize;
         lastTimedOut = timedOut;
+        lastRankedClearSeconds = rankedClearSeconds;
     }
 
     public static boolean isLastGameWon() {
@@ -65,5 +71,9 @@ public class HelloApplication extends Application {
 
     public static boolean isLastTimedOut() {
         return lastTimedOut;
+    }
+
+    public static int getLastRankedClearSeconds() {
+        return lastRankedClearSeconds;
     }
 }

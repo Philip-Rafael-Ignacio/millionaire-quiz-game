@@ -4,6 +4,7 @@
 <?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -55,6 +56,24 @@
                     prefWidth="230.0" styleClass="cta-gold-btn" text="Ranked"/>
 
             <Button fx:id="btnBack" onAction="#handleBackToMenu"
+                    prefWidth="230.0" styleClass="cta-gold-btn" text="Back"/>
+        </VBox>
+
+        <!-- Leaderboards Panel (shown when Leaderboards is clicked) -->
+        <VBox fx:id="leaderboardBox" alignment="CENTER" managed="false" spacing="14.0" visible="false">
+            <Label styleClass="marquee-left-white-text" text="LEADERBOARDS"/>
+
+            <Label fx:id="emptyLeaderboardLabel" style="-fx-text-fill: #F8FAFC; -fx-font-size: 15px;"
+                   text="NO RANKED MODE CLEAR YET!"/>
+
+            <ScrollPane fx:id="leaderboardScrollPane" fitToWidth="true" managed="false" maxHeight="220.0" maxWidth="380.0"
+                        style="-fx-background-color: transparent; -fx-background: transparent;" visible="false">
+                <content>
+                    <VBox fx:id="leaderboardEntriesBox" alignment="CENTER" spacing="8.0"/>
+                </content>
+            </ScrollPane>
+
+            <Button fx:id="btnLeaderboardBack" onAction="#handleBackToMenu"
                     prefWidth="230.0" styleClass="cta-gold-btn" text="Back"/>
         </VBox>
     </VBox>

@@ -1,5 +1,7 @@
 package com.example.millionairequizgame.model;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class GameState {
@@ -8,6 +10,29 @@ public class GameState {
         CLASSIC,
         TIME_TRIAL,
         RANKED
+    }
+
+    public static class LeaderboardEntry implements Comparable<LeaderboardEntry> {
+        private final String runLabel;
+        private final int elapsedSeconds;
+
+        public LeaderboardEntry(String runLabel, int elapsedSeconds) {
+            this.runLabel = runLabel;
+            this.elapsedSeconds = elapsedSeconds;
+        }
+
+        public String getRunLabel() {
+            return runLabel;
+        }
+
+        public int getElapsedSeconds() {
+            return elapsedSeconds;
+        }
+
+        @Override
+        public int compareTo(LeaderboardEntry other) {
+            return Integer.compare(this.elapsedSeconds, other.elapsedSeconds);
+        }
     }
 
     public static final int[] PRIZE_LADDER = {
@@ -28,6 +53,10 @@ public class GameState {
 
     // Sound preference (persists across Play Again)
     private boolean soundEnabled = true;
+
+    // In-memory Ranked Mode leaderboard (sorted fastest -> slowest)
+    private final List<LeaderboardEntry> leaderboard = new ArrayList<>();
+    private int rankedRunCount = 0;
 
     public GameState() {
         reset();
@@ -54,10 +83,25 @@ public class GameState {
         return gameMode == GameMode.TIME_TRIAL;
     }
 
+    public boolean isRankedMode() {
+        return gameMode == GameMode.RANKED;
+    }
+
     public int getTimeLimitForCurrentQuestion() {
         if (currentIndex < 5) return 30;   // Easy: 30s
         if (currentIndex < 10) return 45;  // Intermediate: 45s
         return 60;                         // Hard: 60s
+    }
+
+    // Ranked Leaderboard operations
+    public void addLeaderboardEntry(int elapsedSeconds) {
+        rankedRunCount++;
+        leaderboard.add(new LeaderboardEntry("Player " + rankedRunCount, elapsedSeconds));
+        Collections.sort(leaderboard); // #1 = fastest (fewest seconds), last = slowest
+    }
+
+    public List<LeaderboardEntry> getLeaderboard() {
+        return Collections.unmodifiableList(leaderboard);
     }
 
     public Question getCurrentQuestion() {

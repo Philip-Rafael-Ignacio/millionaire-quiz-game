@@ -29,6 +29,7 @@ public class EndController {
         boolean won = HelloApplication.isLastGameWon();
         boolean timedOut = HelloApplication.isLastTimedOut();
         int prize = HelloApplication.getLastFinalPrize();
+        int rankedSeconds = HelloApplication.getLastRankedClearSeconds();
 
         StudioBackdrop.attach(
                 rootPane,
@@ -45,7 +46,9 @@ public class EndController {
         }
 
         if (resultSubtitleLabel != null) {
-            if (won) {
+            if (won && rankedSeconds >= 0) {
+                resultSubtitleLabel.setText("Ranked run complete! Your clear time has been recorded on the leaderboard.");
+            } else if (won) {
                 resultSubtitleLabel.setText("You conquered all 15 questions on the Millionaire prize ladder!");
             } else if (timedOut) {
                 resultSubtitleLabel.setText(prize > 0
@@ -68,7 +71,13 @@ public class EndController {
             }
         }
 
-        finalPrizeLabel.setText(String.format("Final Prize: ₱%,d", prize));
+        if (won && rankedSeconds >= 0) {
+            finalPrizeLabel.setText(String.format("Final Prize: ₱%,d\nClear Time: %d seconds", prize, rankedSeconds));
+            finalPrizeLabel.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
+            finalPrizeLabel.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
+        } else {
+            finalPrizeLabel.setText(String.format("Final Prize: ₱%,d", prize));
+        }
 
         if (resultCard != null) {
             resultCard.setOpacity(1.0);

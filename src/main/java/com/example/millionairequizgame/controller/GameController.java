@@ -96,6 +96,10 @@ public class GameController {
     private boolean roundEnded = false;
     private Alert activeConfirmationAlert;
 
+    // Ranked Mode stopwatch state
+    private Timeline rankedTimer;
+    private int rankedElapsedSeconds = 0;
+
     // Per-question lifeline state
     private boolean[] eliminatedChoices = new boolean[4];
     private boolean doubleDipActive = false;
@@ -112,10 +116,10 @@ public class GameController {
 
         lifelineOutputLabel.setWrapText(true);
 
-        boolean isTimeTrial = gameState.isTimeTrialMode();
+        boolean showTimer = gameState.isTimeTrialMode() || gameState.isRankedMode();
         if (timerLabel != null) {
-            timerLabel.setVisible(isTimeTrial);
-            timerLabel.setManaged(isTimeTrial);
+            timerLabel.setVisible(showTimer);
+            timerLabel.setManaged(showTimer);
         }
 
         btnSoundToggle.setSelected(gameState.isSoundEnabled());
@@ -123,6 +127,11 @@ public class GameController {
 
         preloadSounds();
         buildPrizeLadder();
+
+        if (gameState.isRankedMode()) {
+            startRankedTimer();
+        }
+
         loadCurrentQuestion();
     }
 
@@ -163,6 +172,38 @@ public class GameController {
         }
     }
 
+    // --- Ranked Mode Stopwatch Logic ---
+
+    private void startRankedTimer() {
+        stopRankedTimer();
+        rankedElapsedSeconds = 0;
+        updateRankedTimerLabel();
+
+        rankedTimer = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+            rankedElapsedSeconds++;
+            updateRankedTimerLabel();
+        }));
+        rankedTimer.setCycleCount(Timeline.INDEFINITE);
+        rankedTimer.play();
+    }
+
+    private void stopRankedTimer() {
+        if (rankedTimer != null) {
+            rankedTimer.stop();
+            rankedTimer = null;
+        }
+    }
+
+    private void updateRankedTimerLabel() {
+        if (timerLabel == null) {
+            return;
+        }
+        int mins = rankedElapsedSeconds / 60;
+        int secs = rankedElapsedSeconds % 60;
+        timerLabel.setText(String.format("Time: %02d:%02d", mins, secs));
+        timerLabel.setStyle("-fx-text-fill: #fde047; -fx-font-weight: bold;");
+    }
+
     // --- Time Trial Pre-Question Intro Screen ---
 
     private void showPreQuestionIntro() {
@@ -192,7 +233,6 @@ public class GameController {
         btnAudience.setDisable(true);
         btnDoubleDip.setDisable(true);
 
-        // Fade in play.mp3 during the pre-question announcement
         playTrack("play", false, true);
 
         double introSeconds = (idx == 0) ? FIRST_QUESTION_INTRO_SECONDS : REGULAR_QUESTION_INTRO_SECONDS;
@@ -274,7 +314,6 @@ public class GameController {
         fadeOutTrack("lifeline");
 
         if (gameState.isTimeTrialMode()) {
-            // Crossfade smoothly from play.mp3 into the looping tick.mp3 countdown
             fadeOutTrack("play");
             startQuestionTimer();
         } else {
@@ -356,7 +395,6 @@ public class GameController {
 
         stopPlayDelay();
         fadeOutAllTracks();
-
         disableAllQuestionControls();
 
         int correctIndex = gameState.getCurrentQuestion().getCorrectIndex();
@@ -367,7 +405,7 @@ public class GameController {
         PauseTransition pause = new PauseTransition(Duration.seconds(3.5));
         pause.setOnFinished(event -> {
             try {
-                HelloApplication.setEndResult(false, gameState.getSafePrize(), true);
+                HelloApplication.setEndResult(false, gameState.getSafePrize(), true, -1);
                 HelloApplication.setRoot("end-view");
             } catch (IOException e) {
                 e.printStackTrace();
@@ -450,12 +488,15 @@ public class GameController {
             return;
         }
 
-        // Question is finished -> fade out active beds smoothly as the stinger hits
         roundEnded = true;
         doubleDipActive = false;
         stopQuestionTimer();
         stopPlayDelay();
         fadeOutAllTracks();
+
+        if (!isCorrect || !gameState.hasNextQuestion()) {
+            stopRankedTimer();
+        }
 
         disableAllQuestionControls();
 
@@ -476,12 +517,17 @@ public class GameController {
                     if (gameState.hasNextQuestion()) {
                         gameState.advanceQuestion();
                         loadCurrentQuestion();
+                    } else if (gameState.isRankedMode()) {
+                        int finalClearSeconds = rankedElapsedSeconds;
+                        gameState.addLeaderboardEntry(finalClearSeconds);
+                        HelloApplication.setEndResult(true, gameState.getCurrentPrize(), false, finalClearSeconds);
+                        HelloApplication.setRoot("end-view");
                     } else {
-                        HelloApplication.setEndResult(true, gameState.getCurrentPrize(), false);
+                        HelloApplication.setEndResult(true, gameState.getCurrentPrize(), false, -1);
                         HelloApplication.setRoot("end-view");
                     }
                 } else {
-                    HelloApplication.setEndResult(false, gameState.getSafePrize(), false);
+                    HelloApplication.setEndResult(false, gameState.getSafePrize(), false, -1);
                     HelloApplication.setRoot("end-view");
                 }
             } catch (IOException e) {
@@ -702,6 +748,8 @@ public class GameController {
             playTrack("play", false, true);
         } else if (gameState.isTimeTrialMode() && !roundEnded) {
             playTrack("tick", true, true);
+        } else if (!roundEnded) {
+            playTrack("play", false, true);
         }
     }
 
@@ -714,6 +762,7 @@ public class GameController {
         if (confirmed && !roundEnded) {
             stopIntroTransition();
             stopQuestionTimer();
+            stopRankedTimer();
             stopAllSoundsImmediately();
             gameState.reset();
             HelloApplication.setRoot("game-view");
@@ -729,6 +778,7 @@ public class GameController {
         if (confirmed && !roundEnded) {
             stopIntroTransition();
             stopQuestionTimer();
+            stopRankedTimer();
             stopAllSoundsImmediately();
             gameState.reset();
             HelloApplication.setRoot("start-view");
