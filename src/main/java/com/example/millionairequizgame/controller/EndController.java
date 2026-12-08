@@ -16,9 +16,17 @@ public class EndController {
     @FXML
     public void initialize() {
         boolean won = HelloApplication.isLastGameWon();
+        boolean timedOut = HelloApplication.isLastTimedOut();
         int prize = HelloApplication.getLastFinalPrize();
 
-        resultTitleLabel.setText(won ? "Congratulations! You Won!" : "Game Over");
+        if (won) {
+            resultTitleLabel.setText("Congratulations! You Won!");
+        } else if (timedOut) {
+            resultTitleLabel.setText("Time's Up! Game Over");
+        } else {
+            resultTitleLabel.setText("Game Over");
+        }
+
         finalPrizeLabel.setText(String.format("Final Prize: ₱%,d", prize));
     }
 

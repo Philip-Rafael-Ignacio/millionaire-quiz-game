@@ -18,9 +18,51 @@
         </font>
     </Label>
 
-    <Button fx:id="btnStart" onAction="#handleStartGame" prefWidth="200.0" text="Start Game">
-        <font>
-            <Font size="16.0"/>
-        </font>
-    </Button>
+    <!-- Initial Home Menu -->
+    <VBox fx:id="initialMenuBox" alignment="CENTER" spacing="15.0">
+        <Button fx:id="btnStart" onAction="#handleShowModeSelect" prefWidth="200.0" text="Start Game">
+            <font>
+                <Font size="16.0"/>
+            </font>
+        </Button>
+
+        <Button fx:id="btnLeaderboards" onAction="#handleLeaderboards" prefWidth="200.0" text="Leaderboards">
+            <font>
+                <Font size="16.0"/>
+            </font>
+        </Button>
+    </VBox>
+
+    <!-- Mode Selection Menu (shown when Start Game is clicked) -->
+    <VBox fx:id="modeSelectBox" alignment="CENTER" managed="false" spacing="15.0" visible="false">
+        <Label text="Select Game Mode">
+            <font>
+                <Font name="System Bold" size="18.0"/>
+            </font>
+        </Label>
+
+        <Button fx:id="btnClassic" onAction="#handleClassicMode" prefWidth="200.0" text="Classic">
+            <font>
+                <Font size="16.0"/>
+            </font>
+        </Button>
+
+        <Button fx:id="btnTimeTrial" onAction="#handleTimeTrialMode" prefWidth="200.0" text="Time Trial">
+            <font>
+                <Font size="16.0"/>
+            </font>
+        </Button>
+
+        <Button fx:id="btnRanked" onAction="#handleRankedMode" prefWidth="200.0" text="Ranked">
+            <font>
+                <Font size="16.0"/>
+            </font>
+        </Button>
+
+        <Button fx:id="btnBack" onAction="#handleBackToMenu" prefWidth="200.0" text="Back">
+            <font>
+                <Font size="14.0"/>
+            </font>
+        </Button>
+    </VBox>
 </VBox>
