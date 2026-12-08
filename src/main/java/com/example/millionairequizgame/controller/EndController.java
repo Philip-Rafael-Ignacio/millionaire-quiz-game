@@ -6,13 +6,22 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
+import javafx.scene.text.TextAlignment;
 
 import java.io.IOException;
 
+/**
+ * Controller for the End / Victory / Game Over Screen ({@code end-view.fxml}).
+ * <p>
+ * Displays the final outcome banner, safe-haven or grand-prize payout, Ranked Mode
+ * clear duration when applicable, and routes the player back to {@code start-view.fxml}
+ * via the Play Again button.
+ */
 public class EndController {
 
     public Button btnPlayAgain;
@@ -24,6 +33,10 @@ public class EndController {
     @FXML private Label resultSubtitleLabel;
     @FXML private Label finalPrizeLabel;
 
+    /**
+     * Configures the victory or game-over backdrop theme, status messaging, and
+     * formatted final prize / Ranked clear time readout.
+     */
     @FXML
     public void initialize() {
         boolean won = HelloApplication.isLastGameWon();
@@ -73,8 +86,8 @@ public class EndController {
 
         if (won && rankedSeconds >= 0) {
             finalPrizeLabel.setText(String.format("Final Prize: ₱%,d\nClear Time: %d seconds", prize, rankedSeconds));
-            finalPrizeLabel.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
-            finalPrizeLabel.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
+            finalPrizeLabel.setTextAlignment(TextAlignment.CENTER);
+            finalPrizeLabel.setMinHeight(Region.USE_PREF_SIZE);
         } else {
             finalPrizeLabel.setText(String.format("Final Prize: ₱%,d", prize));
         }
@@ -86,6 +99,7 @@ public class EndController {
         }
     }
 
+    /** Resets the active game state and returns to the start screen for a new session. */
     @FXML
     private void handlePlayAgain() throws IOException {
         HelloApplication.getGameState().reset();

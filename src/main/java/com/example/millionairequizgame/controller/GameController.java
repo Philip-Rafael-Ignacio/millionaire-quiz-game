@@ -32,6 +32,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * Primary gameplay controller for the Quiz Screen ({@code game-view.fxml}).
+ * <p>
+ * Coordinates question presentation, answer confirmation and evaluation, safe-haven
+ * prize ladder highlighting, all four single-use lifelines (50:50, Phone a Friend,
+ * Ask the Audience, Double Dip), Time Trial countdowns with pre-question intros and
+ * +5s lifeline bonuses, Ranked Mode stopwatch tracking, and crossfaded studio audio.
+ */
+
 public class GameController {
 
     private static final int LIFELINE_TIME_BONUS_SECONDS = 5;
@@ -381,6 +390,10 @@ public class GameController {
         }
     }
 
+    /**
+     * Handles Time Trial clock expiration by closing any open confirmation dialog,
+     * revealing the correct answer, and ending the run with the player's safe-haven prize.
+     */
     private void handleTimeOut() {
         if (roundEnded) {
             return;
@@ -466,6 +479,11 @@ public class GameController {
         evaluateAnswer(selectedIndex);
     }
 
+    /**
+     * Evaluates the player's locked-in choice, handling Double Dip second-chance state,
+     * highlighting correct/wrong buttons, playing outcome stingers, and advancing to
+     * either the next question or {@code end-view.fxml} after a short reveal pause.
+     */
     private void evaluateAnswer(int selectedIndex) {
         if (roundEnded) {
             return;
@@ -546,7 +564,9 @@ public class GameController {
         playTrack("lifeline", false, true);
     }
 
+
     @FXML
+    /** Eliminates two wrong choices via {@link LifelineService}, disables the button, and grants +5s in Time Trial. */
     private void handleFiftyFifty() {
         if (introActive || roundEnded || gameState.isFiftyFiftyUsed()) return;
 
@@ -575,6 +595,7 @@ public class GameController {
     }
 
     @FXML
+    /** Simulates a call conversation, with suggested correct answer with confidence level (This is not always correct) via {@link LifelineService}, disables the button, and grants +5s in Time Trial. */
     private void handlePhone() {
         if (introActive || roundEnded || gameState.isPhoneUsed()) return;
 
@@ -589,6 +610,7 @@ public class GameController {
     }
 
     @FXML
+    /** Shows the audience answer suggestion percentages via {@link LifelineService}, disables the button, and grants +5s in Time Trial. */
     private void handleAudience() {
         if (introActive || roundEnded || gameState.isAudienceUsed()) return;
 
@@ -603,6 +625,10 @@ public class GameController {
     }
 
     @FXML
+    /**
+     * Activates Double Dip for the current question, granting two answer attempts
+     * before ending the round, disabling the button, and adding +5s in Time Trial.
+     */
     private void handleDoubleDip() {
         if (introActive || roundEnded || gameState.isDoubleDipUsed()) return;
 

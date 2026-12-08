@@ -9,6 +9,14 @@ public class Question {
     private final String[] choices; // Always length 4: index 0=A, 1=B, 2=C, 3=D
     private final int correctIndex;
 
+    /**
+     * Constructs a validated four-choice question.
+     *
+     * @param prompt       the question text displayed to the player
+     * @param choices      an array of exactly 4 answer option strings (A through D)
+     * @param correctIndex the zero-based index (0–3) of the correct option in {@code choices}
+     * @throws IllegalArgumentException if {@code choices} does not have length 4 or {@code correctIndex} is out of bounds
+     */
     public Question(String prompt, String[] choices, int correctIndex) {
         if (choices == null || choices.length != 4) {
             throw new IllegalArgumentException("Each question must have exactly 4 choices.");
@@ -22,7 +30,10 @@ public class Question {
     }
 
     /**
-     * Returns a new Question with the 4 choices shuffled and correctIndex updated accordingly.
+     * Returns a new {@link Question} instance with the four answer choices randomly
+     * reordered and {@code correctIndex} updated to match the correct answer's new position.
+     *
+     * @return a shuffled copy of this question
      */
     public Question shuffledCopy() {
         String correctText = choices[correctIndex];
@@ -33,22 +44,27 @@ public class Question {
         return new Question(prompt, shuffled.toArray(new String[0]), newCorrectIndex);
     }
 
+    /** Returns the question prompt text. */
     public String getPrompt() {
         return prompt;
     }
 
+    /** Returns the array of four answer choices (indices 0–3). */
     public String[] getChoices() {
         return choices;
     }
 
+    /** Returns the answer choice text at the specified zero-based index (0=A, 1=B, 2=C, 3=D). */
     public String getChoice(int index) {
         return choices[index];
     }
 
+    /** Returns the zero-based index (0–3) of the correct answer choice. */
     public int getCorrectIndex() {
         return correctIndex;
     }
 
+    /** Checks whether the player's selected zero-based option index matches the correct answer. */
     public boolean isCorrect(int selectedIndex) {
         return selectedIndex == correctIndex;
     }

@@ -17,6 +17,13 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 
+/**
+ * Controller for the Start Screen ({@code start-view.fxml}).
+ * <p>
+ * Manages transitions between the initial home menu, the game-mode selector
+ * (Classic, Time Trial, Ranked), and the in-memory Ranked Leaderboards panel,
+ * while coordinating intro/lobby background audio and the animated studio backdrop.
+ */
 public class StartController {
 
     @FXML private StackPane rootPane;
@@ -37,6 +44,9 @@ public class StartController {
     private AudioClip introClip;
     private AudioClip lobbyClip;
 
+    /**
+     * Attaches the gold-matrix studio backdrop and starts the intro theme if sound is enabled.
+     */
     @FXML
     public void initialize() {
         StudioBackdrop.attach(rootPane, backdropCanvas, StudioBackdrop.Theme.INTRO_GOLD_MATRIX);
@@ -56,6 +66,7 @@ public class StartController {
         }
     }
 
+    /** Switches from the home menu to the mode selection panel and transitions to lobby audio. */
     @FXML
     private void handleShowModeSelect() {
         initialMenuBox.setVisible(false);
@@ -76,6 +87,7 @@ public class StartController {
         }
     }
 
+    /** Returns from either the mode selector or leaderboards panel back to the initial home menu. */
     @FXML
     private void handleBackToMenu() {
         modeSelectBox.setVisible(false);
@@ -120,6 +132,10 @@ public class StartController {
         startGameWithMode(GameState.GameMode.RANKED);
     }
 
+    /**
+     * Populates and displays the Ranked Mode leaderboard sorted from fastest to slowest clear time,
+     * or displays an empty-state prompt when no Ranked runs have been completed yet.
+     */
     @FXML
     private void handleLeaderboards() {
         List<GameState.LeaderboardEntry> entries = HelloApplication.getGameState().getLeaderboard();
@@ -158,6 +174,10 @@ public class StartController {
         leaderboardBox.setManaged(true);
     }
 
+    /**
+     * Stops menu audio, configures the chosen {@link GameState.GameMode}, resets session state,
+     * and transitions to {@code game-view.fxml}.
+     */
     private void startGameWithMode(GameState.GameMode mode) throws IOException {
         if (introClip != null) {
             introClip.stop();

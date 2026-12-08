@@ -4,8 +4,22 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Hard-coded list of multiple-choice questions organized into three
+ * difficulty levels (Easy, Intermediate, and Hard).
+ * <p>
+ * Each game session draws 5 randomized questions per tier (15 total) and
+ * shuffles the answer choice positions via {@link Question#shuffledCopy()}
+ * so repeated runs remain unpredictable.
+ */
 public class QuestionBank {
 
+    /**
+     * Builds a randomized 15-question game ladder consisting of 5 Easy (Q1–Q5),
+     * 5 Intermediate (Q6–Q10), and 5 Hard (Q11–Q15) questions with shuffled options.
+     *
+     * @return ordered list of 15 {@link Question} instances ready for a new session
+     */
     public static List<Question> getRandomizedGameQuestions() {
         List<Question> easyPool = buildEasyPool();
         List<Question> intermediatePool = buildIntermediatePool();

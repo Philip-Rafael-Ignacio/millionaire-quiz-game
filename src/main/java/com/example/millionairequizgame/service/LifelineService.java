@@ -6,13 +6,26 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Service class that encapsulates simulated lifeline logic for the quiz game.
+ * <p>
+ * Provides randomized yet difficulty-calibrated computations for 50:50
+ * eliminations, Phone a Friend hints, and Ask the Audience vote distributions,
+ * while respecting options already eliminated earlier in the active question.
+ */
 public class LifelineService {
 
     private static final char[] CHOICE_LETTERS = {'A', 'B', 'C', 'D'};
     private final Random random = new Random();
 
-    //50:50 — Randomly selects up to 2 currently active wrong answer indices (0–3).
-
+    /**
+     * 50:50 Lifeline — Randomly selects up to two currently active incorrect answer
+     * indices (0–3) to eliminate from the active question.
+     *
+     * @param question   the active {@link Question} being played
+     * @param eliminated boolean flags indicating which options (0–3) are already eliminated
+     * @return a list of up to two incorrect choice indices to disable
+     */
     public List<Integer> getFiftyFiftyEliminations(Question question, boolean[] eliminated) {
         int correctIndex = question.getCorrectIndex();
         List<Integer> wrongIndices = new ArrayList<>();
@@ -28,8 +41,18 @@ public class LifelineService {
         return new ArrayList<>(wrongIndices.subList(0, count));
     }
 
-    //Phone a Friend — Generates a difficulty-scaled hint and never suggests an eliminated option.
-
+    /**
+     * Phone a Friend Lifeline — Generates a difficulty-scaled friend suggestion
+     * that never recommends an already-eliminated option.
+     * <p>
+     * Accuracy scales down across difficulty tiers (90% on Easy Q1–Q5, 78% on
+     * Intermediate Q6–Q10, and 65% on Hard Q11–Q15).
+     *
+     * @param question      the active {@link Question} being played
+     * @param questionIndex zero-based question index (0–14) used to calibrate confidence
+     * @param eliminated    boolean flags indicating which options (0–3) are already eliminated
+     * @return formatted dialogue string containing the friend's suggested answer and confidence
+     */
     public String getPhoneAFriendHint(Question question, int questionIndex, boolean[] eliminated) {
         int correctIndex = question.getCorrectIndex();
         List<Integer> activeWrong = new ArrayList<>();
@@ -66,9 +89,15 @@ public class LifelineService {
         }
     }
 
-
-     //Ask the Audience — Generates 4 percentages summing to 100%. Any option eliminated by 50:50 gets 0%.
-
+    /**
+     * Ask the Audience Lifeline — Generates simulated audience vote percentages
+     * across all active choices summing to exactly 100%, assigning 0% to eliminated options.
+     *
+     * @param question      the active {@link Question} being played
+     * @param questionIndex zero-based question index (0–14) used to weight correct-answer consensus
+     * @param eliminated    boolean flags indicating which options (0–3) are already eliminated
+     * @return an integer array of length 4 representing percentages for choices A–D
+     */
     public int[] getAudiencePercentages(Question question, int questionIndex, boolean[] eliminated) {
         int correctIndex = question.getCorrectIndex();
         int[] percentages = new int[4];
@@ -121,11 +150,12 @@ public class LifelineService {
             sum += percentages[idx];
         }
 
-        // Adjust rounding so all 4 percentages is exactly equal to  100%
+        // Adjust rounding remainder on the top-voted option so all 4 percentages sum to exactly 100%
         percentages[highestWeightIndex] += (100 - sum);
         return percentages;
     }
 
+    /** Formats the four audience poll percentages into a single status-banner string. */
     public String formatAudiencePoll(int[] percentages) {
         return String.format(
                 "Audience Poll:   A: %d%%   |   B: %d%%   |   C: %d%%   |   D: %d%%",
@@ -133,6 +163,7 @@ public class LifelineService {
         );
     }
 
+    /** Maps a zero-based option index (0–3) to its display letter ('A'–'D'). */
     public char getChoiceLetter(int index) {
         return CHOICE_LETTERS[index];
     }

@@ -10,11 +10,13 @@ import javafx.scene.paint.RadialGradient;
 import javafx.scene.paint.Stop;
 
 /**
- * Renders the studio lighting, converging golden slatted walls, LED dot-matrix banks,
- * and royal-blue spotlight beams behind each view.
+ * Utility renderer that draws responsive, programmatic studio backgrounds onto a
+ * JavaFX {@link Canvas}, including converging golden slatted walls, LED dot-matrix
+ * light banks, and royal-blue overhead spotlight beams behind each screen.
  */
 public final class StudioBackdrop {
 
+    /** Visual lighting themes matched to each screen state in the quiz game. */
     public enum Theme {
         INTRO_GOLD_MATRIX,
         GAME_BLUE_SPOTLIGHT,
@@ -24,6 +26,14 @@ public final class StudioBackdrop {
     private StudioBackdrop() {
     }
 
+    /**
+     * Binds a non-interactive background {@link Canvas} to the dimensions of its parent
+     * {@link StackPane} and redraws the specified studio {@link Theme} whenever the window resizes.
+     *
+     * @param container the root container whose width and height drive canvas sizing
+     * @param canvas    the background canvas node declared in FXML
+     * @param theme     the visual studio theme to render
+     */
     public static void attach(StackPane container, Canvas canvas, Theme theme) {
         canvas.setManaged(false);
         canvas.setMouseTransparent(true);
@@ -36,6 +46,7 @@ public final class StudioBackdrop {
         redraw.run();
     }
 
+    /** Clears the canvas and dispatches rendering to the selected {@link Theme} painter. */
     private static void draw(Canvas canvas, Theme theme) {
         double w = canvas.getWidth();
         double h = canvas.getHeight();
@@ -53,6 +64,10 @@ public final class StudioBackdrop {
         }
     }
 
+    /**
+     * Renders the warm gold-and-obsidian studio stage used on the start and victory screens,
+     * layering radial center bloom, perspective slats, a 4x4 LED matrix grid, and an edge vignette.
+     */
     private static void drawGoldMatrixStage(GraphicsContext gc, double w, double h, double intensity) {
         // Obsidian base + warm radiant center studio bloom (Image 1 & Image 3)
         gc.setFill(Color.rgb(6, 4, 2));
@@ -159,6 +174,10 @@ public final class StudioBackdrop {
         gc.fillRect(0, 0, w, h);
     }
 
+    /**
+     * Renders the royal-blue gameplay stage backdrop featuring overhead cyan-blue bloom,
+     * diagonal spotlight beams, floating bokeh particles, and a framing vignette.
+     */
     private static void drawBlueSpotlightStage(GraphicsContext gc, double w, double h) {
         // Deep royal-blue studio backdrop (Image 2)
         LinearGradient base = new LinearGradient(
