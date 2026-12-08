@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class HelloApplication extends Application {
 
@@ -15,18 +16,23 @@ public class HelloApplication extends Application {
     private static final GameState gameState = new GameState();
     private static boolean lastGameWon = false;
     private static int lastFinalPrize = 0;
-    private static boolean lastTimedOut = false;
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("start-view"), 900, 600);
+        scene = new Scene(loadFXML("start-view"), 1060, 700);
+        scene.getStylesheets().add(
+                Objects.requireNonNull(HelloApplication.class.getResource("styles.css")).toExternalForm()
+        );
         stage.setTitle("Who Wants to Be a Millionaire?");
+        stage.setMinWidth(960);
+        stage.setMinHeight(640);
         stage.setScene(scene);
         stage.show();
     }
 
     public static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
+        Parent nextRoot = loadFXML(fxml);
+        scene.setRoot(nextRoot);
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
@@ -39,13 +45,8 @@ public class HelloApplication extends Application {
     }
 
     public static void setEndResult(boolean won, int finalPrize) {
-        setEndResult(won, finalPrize, false);
-    }
-
-    public static void setEndResult(boolean won, int finalPrize, boolean timedOut) {
         lastGameWon = won;
         lastFinalPrize = finalPrize;
-        lastTimedOut = timedOut;
     }
 
     public static boolean isLastGameWon() {
@@ -54,9 +55,5 @@ public class HelloApplication extends Application {
 
     public static int getLastFinalPrize() {
         return lastFinalPrize;
-    }
-
-    public static boolean isLastTimedOut() {
-        return lastTimedOut;
     }
 }

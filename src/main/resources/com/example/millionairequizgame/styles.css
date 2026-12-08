@@ -1,0 +1,568 @@
+.root {
+    -studio-black: #121726;
+    -studio-obsidian: #171D2E;
+    -studio-navy: #1B2745;
+    -studio-navy-elevated: #25355A;
+
+    -gold-bright: #F3E7C0;
+    -gold-highlight: #E6D199;
+    -gold-primary: #CBAA66;
+    -gold-mid: #B39357;
+    -gold-deep: #7D663F;
+    -gold-dark: #3A3020;
+    -gold-text-dark: #1E2233;
+
+    -silver-text: #1E2233;
+
+    -text-primary: #E6E9F0;
+    -text-secondary: #B9C1D1;
+    -text-gold: #DCC58A;
+    -focus-ring: #8CC4E0;
+
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-background-color: -studio-black;
+}
+
+.studio-root {
+    -fx-background-color: -studio-black;
+}
+
+.game-bg,
+.game-root {
+    -fx-background-color: -studio-black;
+    -fx-background-image: url("bgdealornodeal.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+.game-shade {
+    -fx-background-color: linear-gradient(to bottom, rgba(27, 39, 69, 0.45), rgba(18, 23, 38, 0.65));
+}
+
+.marquee-outer {
+    -fx-background-color: rgba(18, 23, 38, 0.92);
+    -fx-border-color: rgba(203, 170, 102, 0.55);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(203, 170, 102, 0.22), 24, 0.10, 0, 3);
+}
+
+.marquee-left-dark {
+    -fx-background-color: linear-gradient(to bottom, #222B43, #1A2135);
+    -fx-background-radius: 8 0 0 8;
+    -fx-padding: 12 24 12 24;
+}
+
+.marquee-left-white-text {
+    -fx-text-fill: -text-primary;
+    -fx-font-size: 28px;
+    -fx-font-weight: 900;
+}
+
+.marquee-center-dark {
+    -fx-background-color: -studio-obsidian;
+    -fx-border-color: rgba(220, 197, 138, 0.25);
+    -fx-border-width: 0 1 0 1;
+    -fx-padding: 8 12 8 12;
+}
+
+.marquee-center-text {
+    -fx-text-fill: -text-gold;
+    -fx-font-size: 14px;
+    -fx-font-weight: 900;
+}
+
+.marquee-right-gold {
+    -fx-background-color: linear-gradient(to bottom, #E6D199, #C4A260);
+    -fx-background-radius: 0 8 8 0;
+    -fx-padding: 12 26 12 26;
+}
+
+.marquee-right-black-text {
+    -fx-text-fill: -gold-text-dark;
+    -fx-font-size: 29px;
+    -fx-font-weight: 900;
+}
+
+.hud-marquee-outer {
+    -fx-background-color: rgba(18, 23, 38, 0.85);
+    -fx-border-color: rgba(203, 170, 102, 0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 2;
+}
+
+.hud-marquee-gold {
+    -fx-background-color: linear-gradient(to bottom, #E6D199, #C4A260);
+    -fx-background-radius: 6 0 0 6;
+    -fx-padding: 4 12 4 12;
+}
+
+.hud-marquee-gold-text {
+    -fx-text-fill: -gold-text-dark;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 900;
+}
+
+.hud-marquee-mid {
+    -fx-background-color: transparent;
+    -fx-padding: 4 8 4 8;
+}
+
+.hud-marquee-mid-text {
+    -fx-text-fill: -text-gold;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+.hud-marquee-right {
+    -fx-background-color: rgba(37, 53, 90, 0.55);
+    -fx-background-radius: 0 6 6 0;
+    -fx-padding: 4 12 4 12;
+}
+
+.hud-marquee-right-text {
+    -fx-text-fill: -gold-highlight;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 900;
+}
+
+.eyebrow-pill {
+    -fx-background-color: rgba(23, 29, 46, 0.85);
+    -fx-border-color: rgba(203, 170, 102, 0.35);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 6 18 6 18;
+    -fx-text-fill: -gold-highlight;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+}
+
+.intro-subtitle {
+    -fx-text-fill: #D5DAE5;
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.40), 5, 0.1, 0, 1);
+}
+
+.info-plaque-gold,
+.info-plaque-silver {
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 20 12 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.28), 12, 0.08, 0, 3);
+}
+
+.info-plaque-gold {
+    -fx-background-color: linear-gradient(to bottom, #E6D199, #C4A260);
+    -fx-border-color: rgba(243, 231, 192, 0.60);
+}
+
+.info-plaque-gold-value {
+    -fx-text-fill: -gold-text-dark;
+    -fx-font-size: 18px;
+    -fx-font-weight: 900;
+}
+
+.info-plaque-gold-caption {
+    -fx-text-fill: -gold-dark;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+.info-plaque-silver {
+    -fx-background-color: linear-gradient(to bottom, #D8DDE7, #B4BCCC);
+    -fx-border-color: rgba(230, 233, 240, 0.55);
+}
+
+.info-plaque-silver-value {
+    -fx-text-fill: -silver-text;
+    -fx-font-size: 17px;
+    -fx-font-weight: 900;
+}
+
+.info-plaque-silver-caption {
+    -fx-text-fill: #333D55;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+.cta-gold-btn {
+    -fx-background-color: linear-gradient(to bottom, #EBD9A6, #C8A662);
+    -fx-text-fill: -gold-text-dark;
+    -fx-font-size: 17px;
+    -fx-font-weight: 900;
+    -fx-padding: 13 36 13 36;
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(243, 231, 192, 0.70);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 999;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(230, 209, 153, 0.30), 16, 0.12, 0, 2);
+}
+
+.cta-gold-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, #F3E7C0, #D7B977);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-effect: dropshadow(gaussian, rgba(243, 231, 192, 0.50), 24, 0.18, 0, 0);
+}
+
+.cta-gold-btn:pressed {
+    -fx-background-color: -gold-mid;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.cta-gold-btn:focused {
+    -fx-border-color: -focus-ring;
+    -fx-border-width: 2;
+}
+
+.end-card {
+    -fx-background-color: linear-gradient(to bottom, rgba(36, 66, 170, 0.95), rgba(17, 28, 84, 0.96));
+    -fx-border-color: #FFC933;
+    -fx-border-width: 2;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 34 44 34 44;
+    -fx-effect: dropshadow(gaussian, rgba(70, 120, 255, 0.55), 36, 0.18, 0, 0);
+}
+
+.end-title-label {
+    -fx-text-fill: #FFE066;
+    -fx-font-size: 32px;
+    -fx-font-weight: 900;
+    -fx-effect: dropshadow(gaussian, rgba(255, 196, 40, 0.70), 20, 0.25, 0, 0);
+}
+
+.end-prize-plaque {
+    -fx-background-color: linear-gradient(to bottom, #FFF3B0 0%, #FFD248 45%, #F2A20C 100%);
+    -fx-border-color: rgba(243, 231, 192, 0.65);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 34 12 34;
+    -fx-text-fill: -gold-text-dark;
+    -fx-font-size: 22px;
+    -fx-font-weight: 900;
+    -fx-effect: dropshadow(gaussian, rgba(255, 196, 40, 0.75), 28, 0.25, 0, 0);
+}
+
+.top-hud-bar {
+    -fx-background-color: rgba(18, 23, 38, 0.70);
+    -fx-padding: 10 18 10 18;
+}
+
+.lifeline-btn {
+    -fx-background-color: linear-gradient(to bottom, #2A3A62, #1F2C4B);
+    -fx-text-fill: -gold-highlight;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 800;
+    -fx-padding: 8 14 8 14;
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(230, 209, 153, 0.40);
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 6;
+}
+
+.lifeline-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, #344776, #27365C);
+    -fx-border-color: rgba(243, 231, 192, 0.80);
+    -fx-text-fill: -gold-bright;
+    -fx-translate-y: -1;
+    -fx-effect: dropshadow(gaussian, rgba(230, 209, 153, 0.35), 14, 0.15, 0, 0);
+}
+
+.lifeline-btn:pressed {
+    -fx-background-color: -gold-primary;
+    -fx-text-fill: -gold-text-dark;
+    -fx-translate-y: 1;
+}
+
+.lifeline-btn:focused {
+    -fx-border-color: -focus-ring;
+    -fx-border-width: 2;
+}
+
+.lifeline-btn:disabled {
+    -fx-opacity: 0.38;
+    -fx-background-color: rgba(31, 44, 75, 0.70);
+    -fx-border-color: transparent;
+    -fx-text-fill: #97A1B5;
+    -fx-translate-y: 0;
+    -fx-effect: none;
+    -fx-cursor: default;
+}
+
+.utility-btn,
+.utility-btn-danger {
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 8 12 8 12;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 6;
+}
+
+.utility-btn {
+    -fx-background-color: #273048;
+    -fx-text-fill: #D9DEE9;
+}
+
+.utility-btn:hover {
+    -fx-background-color: #313C59;
+    -fx-border-color: rgba(217, 222, 233, 0.35);
+}
+
+.utility-btn:selected {
+    -fx-background-color: #27425F;
+    -fx-border-color: rgba(140, 196, 224, 0.55);
+    -fx-text-fill: #D8EAF4;
+}
+
+.utility-btn-danger {
+    -fx-background-color: #46292F;
+    -fx-text-fill: #E8CDCF;
+}
+
+.utility-btn-danger:hover {
+    -fx-background-color: #59333A;
+    -fx-border-color: rgba(232, 205, 207, 0.40);
+}
+
+.utility-btn:focused,
+.utility-btn-danger:focused {
+    -fx-border-color: -focus-ring;
+    -fx-border-width: 2;
+}
+
+.question-badge {
+    -fx-background-color: linear-gradient(to bottom, #FFF3B0 0%, #FFD248 45%, #F2A20C 100%);
+    -fx-text-fill: -gold-text-dark;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+    -fx-padding: 6 20 6 20;
+    -fx-background-radius: 999;
+    -fx-effect: dropshadow(gaussian, rgba(255, 196, 40, 0.60), 16, 0.20, 0, 0);
+}
+
+.question-card {
+    -fx-background-color: linear-gradient(to bottom, rgba(40, 72, 184, 0.96), rgba(20, 32, 96, 0.97));
+    -fx-border-color: #FFC933;
+    -fx-border-width: 2;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 20 28 20 28;
+    -fx-effect: dropshadow(gaussian, rgba(70, 120, 255, 0.60), 32, 0.18, 0, 0);
+}
+
+.question-text {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-line-spacing: 3px;
+}
+
+
+.host-dock-outer {
+    -fx-background-color: rgba(18, 23, 38, 0.90);
+    -fx-border-color: rgba(203, 170, 102, 0.35);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 4;
+}
+
+.host-dock-tag {
+    -fx-background-color: #222B43;
+    -fx-background-radius: 7;
+    -fx-padding: 8 14 8 14;
+}
+
+.host-dock-tag-title {
+    -fx-text-fill: -text-gold;
+    -fx-font-size: 11px;
+    -fx-font-weight: 900;
+}
+
+.host-dock-tag-sub {
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+.host-dock-message-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 8 16 8 16;
+}
+
+.lifeline-banner {
+    -fx-text-fill: -gold-highlight;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 700;
+}
+
+.answer-btn {
+    -fx-background-color: #0B1658, linear-gradient(to bottom, #4C7DF0 0%, #2A52CC 55%, #1D3BA6 100%);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: 800;
+    -fx-padding: 14 18 14 18;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(40, 90, 255, 0.45), 16, 0.15, 0, 3);
+    -fx-background-insets: 0, 0 0 4 0;
+}
+
+.answer-btn:hover {
+    -fx-background-color: #9A5A00, linear-gradient(to bottom, #FFF3B0 0%, #FFD248 45%, #F2A20C 100%);
+    -fx-border-color: transparent;
+    -fx-translate-x: 2;
+    -fx-effect: dropshadow(gaussian, rgba(255, 196, 40, 0.70), 22, 0.22, 0, 0);
+    -fx-text-fill: #1E2233;
+}
+
+.answer-btn:pressed {
+    -fx-background-color: #9A5A00, #F2A20C;
+    -fx-translate-y: 2;
+    -fx-text-fill: #1E2233;
+}
+
+.answer-btn:focused {
+    -fx-border-color: -focus-ring;
+    -fx-border-width: 2;
+}
+
+.answer-btn:disabled {
+    -fx-opacity: 0.40;
+    -fx-cursor: default;
+}
+
+.answer-btn.answer-correct,
+.answer-btn.answer-correct:disabled {
+    -fx-opacity: 1.0;
+    -fx-background-color: #0A6B35, linear-gradient(to bottom, #3EE887, #12A653);
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(40, 230, 120, 0.75), 24, 0.25, 0, 0);
+}
+
+.answer-btn.answer-wrong,
+.answer-btn.answer-wrong:disabled {
+    -fx-opacity: 1.0;
+    -fx-background-color: #85101F, linear-gradient(to bottom, #FF6272, #D31F37);
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(255, 60, 80, 0.70), 24, 0.25, 0, 0);
+}
+
+.answer-btn.answer-eliminated:disabled {
+    -fx-opacity: 0.30;
+    -fx-background-color: rgba(31, 41, 66, 0.85);
+    -fx-text-fill: #7B869C;
+    -fx-border-color: transparent;
+    -fx-effect: none;
+}
+
+.ladder-panel {
+    -fx-background-color: rgba(12, 18, 36, 0.50);
+    -fx-background-radius: 14;
+    -fx-padding: 12;
+}
+
+.ladder-header {
+    -fx-text-fill: -text-gold;
+    -fx-font-size: 12px;
+    -fx-font-weight: 900;
+    -fx-padding: 0 0 4 0;
+}
+
+.ladder-tier {
+    -fx-font-size: 12px;
+    -fx-font-weight: 900;
+    -fx-padding: 3 10 5 10;
+    -fx-background-insets: 0, 0 0 3 0;
+    -fx-background-radius: 7;
+}
+
+.ladder-tier-upcoming {
+    -fx-background-color: #141F52, linear-gradient(to bottom, #4A66C4 0%, #2E4698 50%, #263B85 100%);
+    -fx-text-fill: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 6, 0.10, 0, 2);
+}
+
+.ladder-tier-safe {
+    -fx-background-color: #8A4B00, linear-gradient(to bottom, #FFC15A 0%, #F08A0C 50%, #D97400 100%);
+    -fx-text-fill: #241400;
+    -fx-effect: dropshadow(gaussian, rgba(255, 150, 20, 0.55), 10, 0.18, 0, 1);
+}
+
+.ladder-tier-passed {
+    -fx-background-color: #0C4A2C, linear-gradient(to bottom, #3FBF7C 0%, #218C55 50%, #1B7A49 100%);
+    -fx-text-fill: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 6, 0.10, 0, 2);
+}
+
+.ladder-tier-current {
+    -fx-background-color: #A86400, linear-gradient(to bottom, #FFFBE0 0%, #FFDF55 45%, #FFB814 100%);
+    -fx-text-fill: #1E2233;
+    -fx-effect: dropshadow(gaussian, rgba(255, 214, 60, 0.95), 18, 0.35, 0, 0);
+}
+
+.studio-dialog {
+    -fx-background-color: #1B2542;
+    -fx-border-color: rgba(203, 170, 102, 0.50);
+    -fx-border-width: 1;
+}
+
+.studio-dialog > .content.label {
+    -fx-text-fill: #E6E9F0;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 16 18 12 18;
+}
+
+.studio-dialog .button-bar {
+    -fx-background-color: #161E35;
+    -fx-padding: 10 16 14 16;
+}
+
+.studio-dialog .button {
+    -fx-background-color: #C3CAD8;
+    -fx-text-fill: #1E2233;
+    -fx-font-weight: 800;
+    -fx-padding: 7 18 7 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.studio-dialog .button:default {
+    -fx-background-color: linear-gradient(to bottom, #E6D199, #C4A260);
+    -fx-text-fill: #1E2233;
+    -fx-border-color: rgba(243, 231, 192, 0.65);
+    -fx-border-radius: 8;
+}
+
+.end-bg {
+    -fx-background-image: url("bg2.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-color: -studio-black;
+}
